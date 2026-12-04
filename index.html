@@ -2211,8 +2211,8 @@ document.querySelectorAll('#pal button').forEach(b=>b.onclick=()=>{document.quer
 
 /* ---------- input ---------- */
 addEventListener('wheel',e=>{if(ovOpen)return;e.preventDefault();if(gT)return;let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=16;else if(e.deltaMode===2)d*=H;target+=d*.00042*(mob?2:1)},{passive:false});
-addEventListener('pointerdown',e=>{if(ovOpen||e.target.closest&&e.target.closest('a,button,input,#pal,#sfx,#sv,#lb,#toast'))return;down={x:e.clientX,y:e.clientY,start:target,moved:false,t:performance.now(),lx:e.clientX,v:0};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
-addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY];if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>5||Math.abs(e.clientY-down.y)>5)down.moved=true;if(!gT&&down.moved)target=down.start-dx/W*1.1;{const n=performance.now(),dt=n-down.t;if(dt>0){down.v=down.v*.6+((down.lx-e.clientX)/W*1.1/dt)*.4;down.t=n;down.lx=e.clientX}}});
+addEventListener('pointerdown',e=>{if(ovOpen||e.target.closest&&e.target.closest('a,button,input,#pal,#sfx,#sv,#lb,#toast'))return;down={x:e.clientX,y:e.clientY,start:target,moved:false,t:performance.now(),lx:0,v:0};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY];if(!down)return;const rx=e.clientX-down.x,ry=e.clientY-down.y,dx=mob&&Math.abs(ry)>Math.abs(rx)?-ry:rx;if(Math.abs(rx)>5||Math.abs(ry)>5)down.moved=true;if(!gT&&down.moved)target=down.start-dx/W*1.1;{const n=performance.now(),dt=n-down.t;if(dt>0){down.v=down.v*.6+((down.lx-dx)/W*1.1/dt)*.4;down.t=n;down.lx=dx}}});
 addEventListener('pointerup',e=>{if(down&&!down.moved){const c=pick(e.clientX,e.clientY);if(c)openSession(c.k)}else if(down&&mob&&!gT){const P=PITCH(),idle=performance.now()-down.t>90?0:down.v;const base=down.start/P,mv=(target+idle*260-down.start)/P,n=Math.min(3,Math.max(1,Math.round(Math.abs(mv))));let k=Math.abs(mv)<.12?Math.round(base):mv>0?Math.floor(base+.001)+n:Math.ceil(base-.001)-n;target=k*P}down=null});
 addEventListener('pointercancel',()=>down=null);
 addEventListener('keydown',e=>{
